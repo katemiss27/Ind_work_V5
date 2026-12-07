@@ -1,0 +1,33 @@
+@startuml usecase_meetslot
+left to right direction
+actor "Пользователь" as User
+actor "Администратор" as Admin
+
+rectangle "MeetSlot – планировщик встреч" {
+  usecase "Создать встречу" as UC1
+  usecase "Выбрать свободное\nвремя" as UC2
+  usecase "Пригласить\nучастников" as UC3
+  usecase "Перенести или\nотменить встречу" as UC4
+  usecase "Получить\nуведомление" as UC5
+  usecase "Синхронизировать\nс внешним календарём" as UC6
+  usecase "Просмотреть\nсвои встречи" as UC7
+  usecase "Управлять\nпользователями" as UC8
+  usecase "Настроить шаблоны\nнапоминаний" as UC9
+  usecase "Просмотреть\nжурнал встреч" as UC10
+  usecase "Войти в систему" as UC0
+}
+
+User -- UC1
+User -- UC4
+User -- UC5
+User -- UC6
+User -- UC7
+User -- UC0
+UC1 ..> UC2 : <<include>>
+UC3 ..> UC1 : <<extend>>
+
+Admin -- UC8
+Admin -- UC9
+Admin -- UC10
+Admin -- UC0
+@enduml
